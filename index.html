@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 20%, #fecfef 40%, #ff6b9d 60%, #c44569 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Add animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 105, 180, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 228, 225, 0.4) 0%, transparent 50%);
+            animation: float-bg 20s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        @keyframes float-bg {
+            0%, 100% { 
+                transform: translate(0px, 0px) rotate(0deg); 
+                filter: hue-rotate(0deg);
+            }
+            25% { 
+                transform: translate(-20px, -10px) rotate(90deg); 
+                filter: hue-rotate(15deg);
+            }
+            50% { 
+                transform: translate(20px, 10px) rotate(180deg); 
+                filter: hue-rotate(30deg);
+            }
+            75% { 
+                transform: translate(-10px, 20px) rotate(270deg); 
+                filter: hue-rotate(15deg);
+            }
+        }
+        
+        /* Floating hearts animation */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Main container */
+        .container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 2px 2px 10px rgba(0,0,0,0.3), 0 0 20px rgba(255,182,193,0.3); }
+            to { text-shadow: 2px 2px 10px rgba(0,0,0,0.3), 0 0 30px rgba(255,182,193,0.6); }
+        }
+        
+        /* Photo slideshow container */
+        .slideshow-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            background: transparent;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        .slide {
+            display: none;
+            position: relative;
+            animation: slideIn 0.5s ease-in-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 20px;
+            display: block;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .slide-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        /* Navigation arrows */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            margin-top: -30px;
+            padding: 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+        }
+        
+        .next {
+            right: 15px;
+        }
+        
+        .prev {
+            left: 15px;
+        }
+        
+        .prev:hover, .next:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Dots indicator */
+        .dots-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .dot {
+            cursor: pointer;
+            height: 15px;
+            width: 15px;
+            margin: 0 5px;
+            background-color: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active, .dot:hover {
+            background-color: rgba(255,255,255,0.9);
+            transform: scale(1.2);
+        }
+        
+        /* Music control */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .music-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .music-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+        
+        .music-btn.playing {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 4px 15px rgba(0,0,0,0.2), 0 0 0 0 rgba(255,182,193,0.7); }
+            70% { box-shadow: 0 4px 15px rgba(0,0,0,0.2), 0 0 0 10px rgba(255,182,193,0); }
+            100% { box-shadow: 0 4px 15px rgba(0,0,0,0.2), 0 0 0 0 rgba(255,182,193,0); }
+        }
+        
+        /* Message section */
+        .message-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+        
+        .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        
+        .message-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+            }
+            
+            .slide img {
+                height: 300px;
+                object-fit: contain;
+            }
+            
+            .message-section {
+                padding: 30px 20px;
+            }
+            
+            .prev, .next {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            .music-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="hearts" id="hearts"></div>
+    
+    <!-- Main content -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="main-title">🎉 Selamat Ulang Tahun Sayang! 🎂</h1>
+            <p class="subtitle">Hari spesial untuk orang yang paling istimewa ❤️</p>
+        </div>
+        
+        <!-- Photo slideshow - 7 Foto -->
+        <div class="slideshow-container">
+            <div class="slide active">
+                <img src="foto1.jpg" alt="Kenangan pertama">
+            </div>
+            <div class="slide">
+                <img src="foto2.jpg" alt="Kenangan kedua">
+            </div>
+            <div class="slide">
+                <img src="foto3.jpg" alt="Kenangan ketiga">
+            </div>
+            <div class="slide">
+                <img src="foto4.jpg" alt="Kenangan keempat">
+            </div>
+            <div class="slide">
+                <img src="foto5.jpg" alt="Kenangan kelima">
+            </div>
+            <div class="slide">
+                <img src="foto6.jpg" alt="Kenangan keenam">
+            </div>
+            <div class="slide">
+                <img src="foto7.jpg" alt="Kenangan ketujuh">
+            </div>
+            
+            <!-- Navigation arrows -->
+            <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+            <a class="next" onclick="changeSlide(1)">&#10095;</a>
+        </div>
+        
+        <!-- Dots indicator - 7 dots -->
+        <div class="dots-container">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+            <span class="dot" onclick="currentSlide(5)"></span>
+            <span class="dot" onclick="currentSlide(6)"></span>
+            <span class="dot" onclick="currentSlide(7)"></span>
+        </div>
+        
+        <!-- Birthday message -->
+        <div class="message-section">
+            <h2 class="message-title">Untuk Sayang Tersayang 💕</h2>
+            <p class="message-text">
+                Di hari istimewa ini, aku ingin mengucapkan selamat ulang tahun untuk orang yang paling berarti dalam hidupku.
+            </p>
+            <p class="message-text">
+                Semoga di tahun yang baru ini, sayang selalu diberikan kesehatan, kebahagiaan, dan semua impian sayang bisa terwujud.
+            </p>
+            <p class="message-text">
+                Terima kasih sudah menjadi bagian terbaik dalam hidupku. I love you so much! ❤️✨
+            </p>
+        </div>
+    </div>
+    
+    <!-- Music control -->
+    <div class="music-control">
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+            🎵
+        </button>
+    </div>
+    
+    <!-- Audio element -->
+    <audio id="backgroundMusic" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        let slideIndex = 0;
+        let slideInterval;
+        const slides = document.getElementsByClassName('slide');
+        const dots = document.getElementsByClassName('dot');
+        const music = document.getElementById('backgroundMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+        
+        // Initialize slideshow
+        showSlide(slideIndex);
+        startSlideshow();
+        createFloatingHearts();
+        
+        function showSlide(index) {
+            // Hide all slides
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+                dots[i].classList.remove('active');
+            }
+            
+            // Show current slide
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+        
+        function changeSlide(direction) {
+            slideIndex += direction;
+            if (slideIndex >= slides.length) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = slides.length - 1;
+            
+            showSlide(slideIndex);
+            restartSlideshow();
+        }
+        
+        function currentSlide(index) {
+            slideIndex = index - 1;
+            showSlide(slideIndex);
+            restartSlideshow();
+        }
+        
+        function nextSlide() {
+            slideIndex++;
+            if (slideIndex >= slides.length) slideIndex = 0;
+            showSlide(slideIndex);
+        }
+        
+        function startSlideshow() {
+            slideInterval = setInterval(nextSlide, 4000); // 4 seconds
+        }
+        
+        function restartSlideshow() {
+            clearInterval(slideInterval);
+            startSlideshow();
+        }
+        
+        // Music control
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.textContent = '🎵';
+                musicBtn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                music.play().then(() => {
+                    musicBtn.textContent = '🎶';
+                    musicBtn.classList.add('playing');
+                    isPlaying = true;
+                }).catch(error => {
+                    console.log('Audio play failed:', error);
+                    alert('Silakan tambahkan file musik untuk memutar lagu ulang tahun!');
+                });
+            }
+        }
+        
+        // Create floating hearts
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                
+                heartsContainer.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }
+            
+            // Create hearts periodically
+            setInterval(createHeart, 800);
+        }
+        
+        // Pause slideshow when user hovers over slideshow
+        const slideshowContainer = document.querySelector('.slideshow-container');
+        slideshowContainer.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        slideshowContainer.addEventListener('mouseleave', () => {
+            startSlideshow();
+        });
+    </script>
+</body>
+</html>
